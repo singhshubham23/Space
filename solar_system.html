@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System (Single File)</title>
+    <style>
+        :root {
+            --sun-color: white;
+            --planet-color: white;
+            --ring-color: #aaa;
+            --system-size: 800px;
+        }
+
+        body {
+            background-color: black;
+            color: white;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .solar-system {
+            position: relative;
+            width: var(--system-size);
+            height: var(--system-size);
+        }
+
+        .sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            background: var(--sun-color);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.5);
+            z-index: 10;
+        }
+
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation-name: revolve;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        #mercury-orbit { width: 150px; height: 150px; animation-duration: 8s; }
+        #venus-orbit   { width: 250px; height: 250px; animation-duration: 12s; }
+        #earth-orbit   { width: 350px; height: 350px; animation-duration: 16s; }
+        #mars-orbit    { width: 450px; height: 450px; animation-duration: 20s; }
+        #jupiter-orbit { width: 550px; height: 550px; animation-duration: 30s; }
+        #saturn-orbit  { width: 650px; height: 650px; animation-duration: 40s; }
+        #uranus-orbit  { width: 750px; height: 750px; animation-duration: 50s; }
+        #neptune-orbit { width: 850px; height: 850px; animation-duration: 60s; }
+        #pluto-orbit   { width: 950px; height: 950px; animation-duration: 70s; }
+
+        .planet {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--planet-color);
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        #mercury { width: 4px; height: 4px; }
+        #venus   { width: 8px; height: 8px; }
+        #earth   { width: 10px; height: 10px; }
+        #mars    { width: 6px; height: 6px; }
+        #jupiter { width: 28px; height: 28px; }
+        #saturn  { width: 24px; height: 24px; }
+        #uranus  { width: 16px; height: 16px; }
+        #neptune { width: 14px; height: 14px; }
+        #pluto   { width: 3px; height: 3px; }
+
+        .ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid var(--ring-color);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        #saturn .ring {
+            width: 50px;
+            height: 10px;
+        }
+        #uranus .ring {
+            width: 30px;
+            height: 8px;
+        }
+
+        @keyframes revolve {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="solar-system">
+        <div class="sun"></div>
+        
+        <div class="orbit" id="mercury-orbit">
+            <div class="planet" id="mercury"></div>
+        </div>
+
+        <div class="orbit" id="venus-orbit">
+            <div class="planet" id="venus"></div>
+        </div>
+
+        <div class="orbit" id="earth-orbit">
+            <div class="planet" id="earth"></div>
+        </div>
+
+        <div class="orbit" id="mars-orbit">
+            <div class="planet" id="mars"></div>
+        </div>
+
+        <div class="orbit" id="jupiter-orbit">
+            <div class="planet" id="jupiter"></div>
+        </div>
+
+        <div class="orbit" id="saturn-orbit">
+            <div class="planet" id="saturn">
+                <div class="ring"></div>
+            </div>
+        </div>
+
+        <div class="orbit" id="uranus-orbit">
+            <div class="planet" id="uranus">
+                <div class="ring"></div>
+            </div>
+        </div>
+
+        <div class="orbit" id="neptune-orbit">
+            <div class="planet" id="neptune"></div>
+        </div>
+
+        <div class="orbit" id="pluto-orbit">
+            <div class="planet" id="pluto"></div>
+        </div>
+        
+    </div>
+</body>
+</html>
